@@ -13,14 +13,16 @@ const DETAIL_TABS = [
 export default function ProjectDetailPage() {
   const { id } = useParams();
   const [copiedShare, setCopiedShare] = useState(false);
-  const [activeTab, setActiveTab] = useState('all');
+  const [tabState, setTabState] = useState({ projectId: id, tab: 'all' });
+
+  const activeTab = tabState.projectId === id ? tabState.tab : 'all';
+  const selectTab = (tab) => setTabState({ projectId: id, tab });
 
   const projectIndex = projectsData.findIndex((p) => p.id === id);
   const project = projectsData[projectIndex];
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
-    setActiveTab('all');
     if (project) {
       document.title = `${project.title} | Muhammad Farras Subahan`;
     } else {
@@ -80,10 +82,10 @@ export default function ProjectDetailPage() {
     const count = DETAIL_TABS.length;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      setActiveTab(DETAIL_TABS[(idx + 1) % count].id);
+      selectTab(DETAIL_TABS[(idx + 1) % count].id);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      setActiveTab(DETAIL_TABS[(idx - 1 + count) % count].id);
+      selectTab(DETAIL_TABS[(idx - 1 + count) % count].id);
     }
   };
 
@@ -293,7 +295,7 @@ export default function ProjectDetailPage() {
                   role="tab"
                   aria-selected={selected}
                   tabIndex={selected ? 0 : -1}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => selectTab(tab.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className="min-h-[44px] px-3.5 rounded-md border text-xs font-semibold transition-colors"
                   style={{
