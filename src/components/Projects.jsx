@@ -140,14 +140,14 @@ export default function Projects() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {flagshipProjects.map((project, idx) => {
               const isPrimary = idx === 0;
               return (
                 <article
                   key={project.id}
                   className={`min-w-0 rounded-xl border p-5 sm:p-6 flex flex-col justify-between gap-5 ${
-                    isPrimary ? 'md:col-span-2 lg:col-span-6' : 'lg:col-span-3'
+                    isPrimary ? 'md:col-span-2' : ''
                   }`}
                   style={{
                     backgroundColor: 'var(--bg-surface)',
@@ -155,34 +155,19 @@ export default function Projects() {
                   }}
                 >
                   <div className="space-y-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <img
-                          src={project.logo}
-                          alt={`Logo ${project.shortTitle}`}
-                          width="44"
-                          height="44"
-                          loading="lazy"
-                          className="w-11 h-11 rounded-lg object-contain p-1 border shrink-0"
-                          style={{
-                            backgroundColor: 'var(--bg-subtle)',
-                            borderColor: 'var(--border-subtle)'
-                          }}
-                        />
-                        <div className="min-w-0">
-                          <div className="text-[11px] font-mono truncate" style={{ color: 'var(--text-muted)' }}>
-                            {project.repo}
-                          </div>
-                          <h4 className="text-base sm:text-lg font-bold truncate" style={{ color: 'var(--text-primary)' }}>
-                            <Link to={`/projects/${project.id}`} className="hover:underline">
-                              {project.title}
-                            </Link>
-                          </h4>
-                        </div>
-                      </div>
+                    {/* Top row: Icon & Status Badge separated cleanly so title is never squeezed */}
+                    <div className="flex items-center justify-between gap-3">
+                      <img
+                        src={project.logo}
+                        alt={`Logo ${project.shortTitle}`}
+                        width="44"
+                        height="44"
+                        loading="lazy"
+                        className="w-11 h-11 rounded-xl object-cover shrink-0"
+                      />
 
                       <span
-                        className="text-[11px] font-mono px-2 py-0.5 rounded border shrink-0"
+                        className="text-[11px] font-mono px-2.5 py-1 rounded border shrink-0"
                         style={{
                           backgroundColor: project.isPrivate ? 'var(--status-ok-soft)' : 'var(--bg-subtle)',
                           borderColor: project.isPrivate ? 'var(--status-ok)' : 'var(--border-subtle)',
@@ -193,7 +178,22 @@ export default function Projects() {
                       </span>
                     </div>
 
-                    <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                    {/* Title & Repo full width */}
+                    <div className="space-y-1">
+                      <div className="text-[11px] font-mono break-words" style={{ color: 'var(--text-muted)' }}>
+                        {project.repo}
+                      </div>
+                      <h4 className="text-base sm:text-lg font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
+                        <Link to={`/projects/${project.id}`} className="hover:underline">
+                          {project.title}
+                        </Link>
+                      </h4>
+                    </div>
+
+                    <p
+                      className={`text-xs sm:text-sm leading-relaxed ${isPrimary ? 'max-w-3xl' : ''}`}
+                      style={{ color: 'var(--text-muted)' }}
+                    >
                       {project.description}
                     </p>
 
@@ -410,29 +410,23 @@ export default function Projects() {
                   }}
                 >
                   <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-2.5">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <img
-                          src={project.logo}
-                          alt={`Logo ${project.shortTitle}`}
-                          width="36"
-                          height="36"
-                          loading="lazy"
-                          className="w-9 h-9 rounded-md object-contain p-0.5 border shrink-0"
-                          style={{
-                            backgroundColor: 'var(--bg-surface)',
-                            borderColor: 'var(--border-subtle)'
-                          }}
-                        />
-                        <div className="min-w-0">
-                          <h4 className="text-sm font-bold truncate" style={{ color: 'var(--text-primary)' }}>
-                            <Link to={`/projects/${project.id}`} className="hover:underline">
-                              {project.title}
-                            </Link>
-                          </h4>
-                          <div className="text-[11px] font-mono truncate" style={{ color: 'var(--text-muted)' }}>
-                            {project.repo}
-                          </div>
+                    <div className="flex items-start gap-3">
+                      <img
+                        src={project.logo}
+                        alt={`Logo ${project.shortTitle}`}
+                        width="40"
+                        height="40"
+                        loading="lazy"
+                        className="w-10 h-10 rounded-lg object-cover shrink-0"
+                      />
+                      <div className="min-w-0 space-y-0.5">
+                        <h4 className="text-sm font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
+                          <Link to={`/projects/${project.id}`} className="hover:underline">
+                            {project.title}
+                          </Link>
+                        </h4>
+                        <div className="text-[11px] font-mono break-words" style={{ color: 'var(--text-muted)' }}>
+                          {project.repo}
                         </div>
                       </div>
                     </div>
@@ -499,14 +493,10 @@ export default function Projects() {
                     <img
                       src={project.logo}
                       alt={`Logo ${project.shortTitle}`}
-                      width="36"
-                      height="36"
+                      width="40"
+                      height="40"
                       loading="lazy"
-                      className="w-9 h-9 rounded-md object-contain p-0.5 border shrink-0 mt-0.5"
-                      style={{
-                        backgroundColor: 'var(--bg-surface)',
-                        borderColor: 'var(--border-subtle)'
-                      }}
+                      className="w-10 h-10 rounded-lg object-cover shrink-0 mt-0.5"
                     />
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">

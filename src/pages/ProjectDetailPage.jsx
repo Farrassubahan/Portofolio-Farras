@@ -117,12 +117,8 @@ export default function ProjectDetailPage() {
               alt={`Logo ${project.shortTitle}`}
               width="56"
               height="56"
-              fetchpriority="high"
-              className="w-14 h-14 rounded-xl object-contain p-1.5 border shrink-0"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-control)'
-              }}
+              fetchPriority="high"
+              className="w-14 h-14 rounded-xl object-cover shrink-0"
             />
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
