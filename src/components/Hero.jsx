@@ -1,104 +1,253 @@
-import React from 'react';
-import { 
-  ArrowDown, 
-  ArrowUpRight, 
-  Mail, 
-  MapPin, 
-  GraduationCap, 
-  Users, 
-  Check 
-} from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import React, { useEffect, useState } from 'react';
 import { userProfile } from '../data/experienceData';
+import BackendFlowSandbox from './BackendFlowSandbox';
+import { CheckMarkIcon, GithubIcon, LinkedinIcon, MailIcon, ReplayIcon } from './Icons';
+
+const GREETING_FULL = 'Halo, saya Muhammad Farras Subahan.';
+const PREFIX_TEXT = 'Halo, saya ';
 
 export default function Hero({ onCopyEmail }) {
+  const [typedCount, setTypedCount] = useState(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return GREETING_FULL.length;
+    }
+    return 0;
+  });
+  const [runKey, setRunKey] = useState(0);
+  const [showCaret, setShowCaret] = useState(true);
+  const [copiedInline, setCopiedInline] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      setTypedCount(GREETING_FULL.length);
+      setShowCaret(false);
+      return undefined;
+    }
+
+    setTypedCount(0);
+    setShowCaret(true);
+
+    let current = 0;
+    const intervalId = setInterval(() => {
+      current += 1;
+      setTypedCount(current);
+      if (current >= GREETING_FULL.length) {
+        clearInterval(intervalId);
+      }
+    }, 42);
+
+    const stopCaretTimeout = setTimeout(() => {
+      setShowCaret(false);
+    }, GREETING_FULL.length * 42 + 1200);
+
+    return () => {
+      clearInterval(intervalId);
+      clearTimeout(stopCaretTimeout);
+    };
+  }, [runKey]);
+
+  const handleReplay = () => {
+    setRunKey((prev) => prev + 1);
+  };
+
+  const handleCopy = () => {
+    if (onCopyEmail) onCopyEmail(userProfile.email);
+    setCopiedInline(true);
+    setTimeout(() => setCopiedInline(false), 2500);
+  };
+
+  const visibleText = GREETING_FULL.slice(0, typedCount);
+  const visiblePrefix = visibleText.slice(0, PREFIX_TEXT.length);
+  const visibleName = visibleText.slice(PREFIX_TEXT.length);
+  const isTyping = typedCount < GREETING_FULL.length;
+
   return (
-    <section id="overview" className="relative pt-20 pb-20 border-b border-[#30363d] overflow-hidden">
-      {/* Background subtle grid pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(#30363d_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none" />
+    <section
+      id="overview"
+      className="border-b py-10 sm:py-14 lg:py-20"
+      style={{
+        backgroundColor: 'var(--bg-canvas)',
+        borderColor: 'var(--border-subtle)'
+      }}
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Typing Greeting + Backend Identity + CTAs */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* Role & Static Status Line (no decorative pill or pulsing dot) */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono">
+              <span className="inline-flex items-center gap-2 font-semibold" style={{ color: 'var(--status-ok)' }}>
+                <span
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: 'var(--status-ok)' }}
+                  aria-hidden="true"
+                />
+                <span>Terbuka untuk kolaborasi &amp; project backend</span>
+              </span>
+              <span aria-hidden="true" style={{ color: 'var(--text-muted)' }}>
+                /
+              </span>
+              <span style={{ color: 'var(--text-muted)' }}>@{userProfile.username}</span>
+            </div>
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
-        
-        {/* Availability Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#161b22] border border-[#30363d] text-xs font-medium text-[#c9d1d9] mb-8 shadow-sm">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2ea043] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2ea043]"></span>
-          </span>
-          <span>Available for work & freelance projects</span>
-        </div>
+            {/* H1 with Left-to-Right Typewriter Reveal and Zero Layout Shift */}
+            <div className="space-y-3">
+              <h1 className="heading-hero font-extrabold relative" aria-label={GREETING_FULL}>
+                {/* Full invisible copy reserves exact multi-line height */}
+                <span className="invisible select-none block" aria-hidden="true">
+                  {PREFIX_TEXT}
+                  <span>Muhammad Farras Subahan.</span>
+                </span>
 
-        {/* Main Headline */}
-        <div className="space-y-4 max-w-4xl">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
-            Halo, gua <span className="text-[#58a6ff]">Muhammad Farras Subahan</span>.
-          </h1>
+                {/* Animated left-to-right text layer */}
+                <span className="absolute inset-0 block" aria-hidden="true">
+                  <span style={{ color: 'var(--text-primary)' }}>{visiblePrefix}</span>
+                  <span style={{ color: 'var(--accent)' }}>{visibleName}</span>
+                  {(isTyping || showCaret) && <span className="typing-caret" />}
+                </span>
+              </h1>
 
-          <p className="text-xl sm:text-2xl font-semibold text-[#c9d1d9] leading-snug">
-            Web Developer yang fokus membangun aplikasi web fungsional dengan Laravel, PHP, dan Tailwind CSS.
-          </p>
+              <p
+                className="text-lg sm:text-xl font-semibold leading-snug max-w-2xl"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {userProfile.role} yang fokus merancang API, alur logika server, dan skema database yang rapi.
+              </p>
 
-          <p className="text-sm sm:text-base text-[#8b949e] leading-relaxed max-w-2xl pt-2">
-            Gua terbiasa memahami alur sistem secara menyeluruh dari perancangan database hingga tampilan pengguna yang rapi. Memanfaatkan bantuan AI modern untuk mempercepat riset alur kerja, eksplorasi library, dan problem solving.
-          </p>
-        </div>
+              <p
+                className="text-sm sm:text-base leading-relaxed max-w-2xl"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Saya terbiasa membangun sistem dari fondasi belakang: validasi request, manajemen peran dan autentikasi, antrean background job, hingga mengintegrasikan frontend React atau Blade agar mudah digunakan.
+              </p>
+            </div>
 
-        {/* Action CTAs & Socials */}
-        <div className="flex flex-wrap items-center gap-3 pt-8">
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#e6edf3] text-black text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm"
-          >
-            <span>Lihat Project Gua</span>
-            <ArrowDown className="w-3.5 h-3.5" />
-          </a>
+            {/* Primary & Secondary Actions */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="#projects"
+                className="min-h-[44px] px-5 py-2.5 rounded-md text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-opacity hover:opacity-90 active:opacity-80"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-contrast)'
+                }}
+              >
+                Lihat Daftar Project
+              </a>
 
-          <button
-            onClick={() => onCopyEmail(userProfile.email)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#161b22] hover:bg-[#21262d] text-[#c9d1d9] hover:text-white border border-[#30363d] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
-          >
-            <Mail className="w-3.5 h-3.5 text-[#8b949e]" />
-            <span>Salin Email</span>
-          </button>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="min-h-[44px] px-4 py-2.5 rounded-md border text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-control)',
+                  color: 'var(--text-primary)'
+                }}
+              >
+                {copiedInline ? (
+                  <>
+                    <CheckMarkIcon className="w-4 h-4" style={{ color: 'var(--status-ok)' }} />
+                    <span>Email Tersalin</span>
+                  </>
+                ) : (
+                  <>
+                    <MailIcon className="w-4 h-4" style={{ color: 'var(--text-muted)' }} />
+                    <span>Salin Email</span>
+                  </>
+                )}
+              </button>
 
-          <div className="flex items-center gap-2 pl-2">
-            <a
-              href={userProfile.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded-full bg-[#161b22] hover:bg-[#21262d] text-[#8b949e] hover:text-white border border-[#30363d] transition-colors"
-              title="GitHub Farrassubahan"
+              <a
+                href={userProfile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-4 py-2.5 rounded-md border text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-control)',
+                  color: 'var(--text-primary)'
+                }}
+              >
+                <GithubIcon className="w-4 h-4" />
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href={userProfile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Profil LinkedIn Muhammad Farras Subahan"
+                className="min-h-[44px] min-w-[44px] rounded-md border inline-flex items-center justify-center transition-colors"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-control)',
+                  color: 'var(--text-primary)'
+                }}
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+
+              <button
+                type="button"
+                onClick={handleReplay}
+                aria-label="Putar ulang animasi ketik sapaan"
+                className="min-h-[44px] px-3 rounded-md border text-xs font-mono inline-flex items-center gap-1.5 transition-colors"
+                style={{
+                  backgroundColor: 'transparent',
+                  borderColor: 'var(--border-subtle)',
+                  color: 'var(--text-muted)'
+                }}
+              >
+                <ReplayIcon className="w-3.5 h-3.5" />
+                <span>Ulangi Animasi</span>
+              </button>
+            </div>
+
+            {/* Verified Identity Strip (from generate_banner.py) */}
+            <dl
+              className="pt-6 mt-4 border-t grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs"
+              style={{ borderColor: 'var(--border-subtle)' }}
             >
-              <GithubIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={userProfile.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2.5 rounded-full bg-[#161b22] hover:bg-[#21262d] text-[#8b949e] hover:text-[#58a6ff] border border-[#30363d] transition-colors"
-              title="LinkedIn Muhammad Farras Subahan"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-            </a>
+              <div>
+                <dt className="font-mono" style={{ color: 'var(--text-muted)' }}>
+                  Domisili
+                </dt>
+                <dd className="font-semibold mt-0.5" style={{ color: 'var(--text-primary)' }}>
+                  {userProfile.location}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono" style={{ color: 'var(--text-muted)' }}>
+                  Pendidikan
+                </dt>
+                <dd className="font-semibold mt-0.5" style={{ color: 'var(--text-primary)' }}>
+                  {userProfile.campus}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono" style={{ color: 'var(--text-muted)' }}>
+                  Organisasi &amp; Fokus
+                </dt>
+                <dd className="font-semibold mt-0.5" style={{ color: 'var(--text-primary)' }}>
+                  Laravel · Go · React · SQL
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* Right Column: Interactive Backend Logic Sandbox */}
+          <div className="lg:col-span-5">
+            <BackendFlowSandbox />
           </div>
         </div>
-
-        {/* Metadata info strip */}
-        <div className="pt-10 mt-10 border-t border-[#30363d] flex flex-wrap gap-6 text-xs text-[#8b949e]">
-          <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-[#7d8590]" />
-            <span>{userProfile.location}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <GraduationCap className="w-4 h-4 text-[#7d8590]" />
-            <span>{userProfile.campus}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-[#7d8590]" />
-            <span>{userProfile.organization}</span>
-          </div>
-        </div>
-
       </div>
     </section>
   );
