@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { stackCategories } from '../data/experienceData';
 import { projectsData } from '../data/projectsData';
 import { DatabaseCylinderIcon, ServerRackIcon } from './Icons';
+import ScrollReveal from './ScrollReveal';
 
 function ClientLayerIcon({ className = "w-4 h-4", ...props }) {
   return (
@@ -62,7 +63,8 @@ export default function Skills() {
       }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <ScrollReveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-mono font-semibold" style={{ color: 'var(--accent)' }}>
               DAILY.STACK
@@ -110,10 +112,13 @@ export default function Skills() {
               );
             })}
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
 
         {/* Selected Tech Inspector Strip */}
-        <div
+        <ScrollReveal delay={90}>
+          <div className="space-y-8">
+            <div
           aria-live="polite"
           className="rounded-xl border p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
           style={{
@@ -234,7 +239,9 @@ export default function Skills() {
               </div>
             );
           })}
-        </div>
+          </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

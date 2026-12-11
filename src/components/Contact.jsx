@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { userProfile } from '../data/experienceData';
 import { CheckMarkIcon, CopyIcon, ExternalCueIcon, GithubIcon, LinkedinIcon } from './Icons';
+import ScrollReveal from './ScrollReveal';
 
 const TOPICS = [
   'Backend & REST API',
@@ -80,19 +81,22 @@ export default function Contact({ onCopyEmail }) {
       style={{ backgroundColor: 'var(--bg-canvas)' }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-        <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-mono font-semibold" style={{ color: 'var(--accent)' }}>
-            CONTACT.CHANNEL
-          </p>
-          <h2 className="heading-section font-extrabold" style={{ color: 'var(--text-primary)' }}>
-            Kontak &amp; Diskusi Project
-          </h2>
-          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            Jika Anda membutuhkan bantuan membangun logika backend, merancang REST API, atau berdiskusi seputar kolaborasi teknis, silakan hubungi saya lewat kanal di bawah ini.
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-mono font-semibold" style={{ color: 'var(--accent)' }}>
+              CONTACT.CHANNEL
+            </p>
+            <h2 className="heading-section font-extrabold" style={{ color: 'var(--text-primary)' }}>
+              Kontak &amp; Diskusi Project
+            </h2>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              Jika Anda membutuhkan bantuan membangun logika backend, merancang REST API, atau berdiskusi seputar kolaborasi teknis, silakan hubungi saya lewat kanal di bawah ini.
+            </p>
+          </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <ScrollReveal delay={90}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Direct Links */}
           <div
             className="lg:col-span-5 min-w-0 rounded-xl border p-5 space-y-5"
@@ -402,6 +406,7 @@ export default function Contact({ onCopyEmail }) {
             </form>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );
