@@ -6,33 +6,25 @@ import { CheckMarkIcon, GithubIcon, LinkedinIcon, MailIcon, ReplayIcon } from '.
 const GREETING_FULL = 'Halo, saya Muhammad Farras Subahan.';
 const PREFIX_TEXT = 'Halo, saya ';
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 export default function Hero({ onCopyEmail }) {
-  const [typedCount, setTypedCount] = useState(() => {
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return GREETING_FULL.length;
-    }
-    return 0;
-  });
+  const [typedCount, setTypedCount] = useState(() =>
+    prefersReducedMotion() ? GREETING_FULL.length : 0
+  );
   const [runKey, setRunKey] = useState(0);
-  const [showCaret, setShowCaret] = useState(true);
+  const [showCaret, setShowCaret] = useState(() => !prefersReducedMotion());
   const [copiedInline, setCopiedInline] = useState(false);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
-      setTypedCount(GREETING_FULL.length);
-      setShowCaret(false);
+    if (prefersReducedMotion()) {
       return undefined;
     }
-
-    setTypedCount(0);
-    setShowCaret(true);
 
     let current = 0;
     const intervalId = setInterval(() => {
@@ -54,6 +46,13 @@ export default function Hero({ onCopyEmail }) {
   }, [runKey]);
 
   const handleReplay = () => {
+    if (prefersReducedMotion()) {
+      setTypedCount(GREETING_FULL.length);
+      setShowCaret(false);
+      return;
+    }
+    setTypedCount(0);
+    setShowCaret(true);
     setRunKey((prev) => prev + 1);
   };
 

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { stackCategories } from '../data/experienceData';
 import { projectsData } from '../data/projectsData';
@@ -24,6 +24,14 @@ function ClientLayerIcon({ className = "w-4 h-4", ...props }) {
   );
 }
 
+function findTechByName(name) {
+  for (const cat of stackCategories) {
+    const found = cat.items.find((item) => item.name === name);
+    if (found) return { ...found, category: cat.category };
+  }
+  return { ...stackCategories[0].items[0], category: stackCategories[0].category };
+}
+
 export default function Skills() {
   const [selectedCategoryId, setSelectedCategoryId] = useState('all');
   const [selectedTechName, setSelectedTechName] = useState('Laravel');
@@ -34,24 +42,15 @@ export default function Skills() {
     'database-tools': DatabaseCylinderIcon
   };
 
-  const visibleCategories = useMemo(() => {
-    if (selectedCategoryId === 'all') return stackCategories;
-    return stackCategories.filter((c) => c.id === selectedCategoryId);
-  }, [selectedCategoryId]);
+  const visibleCategories =
+    selectedCategoryId === 'all'
+      ? stackCategories
+      : stackCategories.filter((c) => c.id === selectedCategoryId);
 
-  const selectedTech = useMemo(() => {
-    for (const cat of stackCategories) {
-      const found = cat.items.find((item) => item.name === selectedTechName);
-      if (found) return { ...found, category: cat.category };
-    }
-    return { ...stackCategories[0].items[0], category: stackCategories[0].category };
-  }, [selectedTechName]);
-
-  const linkedProjects = useMemo(() => {
-    return (selectedTech.projectIds || [])
-      .map((id) => projectsData.find((p) => p.id === id))
-      .filter(Boolean);
-  }, [selectedTech]);
+  const selectedTech = findTechByName(selectedTechName);
+  const linkedProjects = (selectedTech.projectIds || [])
+    .map((id) => projectsData.find((p) => p.id === id))
+    .filter(Boolean);
 
   return (
     <section
