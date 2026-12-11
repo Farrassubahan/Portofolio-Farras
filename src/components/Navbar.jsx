@@ -3,6 +3,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { userProfile } from '../data/experienceData';
 import { CloseMarkIcon, GithubIcon, MoonIcon, SunIcon } from './Icons';
 
+const NAV_ITEMS = [
+  { label: 'Overview', id: 'overview' },
+  { label: 'Project', id: 'projects' },
+  { label: 'Alur Kerja', id: 'workflow' },
+  { label: 'Tech Stack', id: 'skills' },
+  { label: 'Kontak', id: 'contact' }
+];
+
 export default function Navbar({ theme = 'dark', onToggleTheme }) {
   const [openKey, setOpenKey] = useState(null);
   const location = useLocation();
@@ -11,14 +19,6 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
   const routeKey = `${location.pathname}${location.hash}`;
   const mobileMenuOpen = openKey === routeKey;
   const isDetailPage = location.pathname.startsWith('/projects/');
-
-  const navLinks = [
-    { label: 'Overview', href: isDetailPage ? '/#overview' : '#overview' },
-    { label: 'Project', href: isDetailPage ? '/#projects' : '#projects' },
-    { label: 'Alur Kerja', href: isDetailPage ? '/#workflow' : '#workflow' },
-    { label: 'Tech Stack', href: isDetailPage ? '/#skills' : '#skills' },
-    { label: 'Kontak', href: isDetailPage ? '/#contact' : '#contact' }
-  ];
 
   useEffect(() => {
     if (!mobileMenuOpen) return undefined;
@@ -31,6 +31,19 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileMenuOpen]);
+
+  const handleInPageScroll = (e, targetId) => {
+    e.preventDefault();
+    setOpenKey(null);
+    if (targetId === 'overview') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const el = document.getElementById(targetId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const isLight = theme === 'light';
 
@@ -47,6 +60,11 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
         <div className="flex items-center justify-between h-16 gap-3">
           <Link
             to="/"
+            onClick={() => {
+              if (!isDetailPage) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
             className="inline-flex items-center gap-2 min-h-[44px] text-base sm:text-lg font-bold tracking-tight transition-opacity hover:opacity-85"
             style={{ color: 'var(--text-primary)' }}
           >
@@ -67,22 +85,34 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
           </Link>
 
           <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="min-h-[44px] px-3 inline-flex items-center rounded-md text-sm font-medium transition-colors hover:opacity-100"
-                style={{ color: 'var(--text-muted)' }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = 'var(--text-primary)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = 'var(--text-muted)';
-                }}
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) =>
+              isDetailPage ? (
+                <Link
+                  key={item.id}
+                  to={`/#${item.id}`}
+                  className="min-h-[44px] px-3 inline-flex items-center rounded-md text-sm font-medium transition-colors"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => handleInPageScroll(e, item.id)}
+                  className="min-h-[44px] px-3 inline-flex items-center rounded-md text-sm font-medium transition-colors"
+                  style={{ color: 'var(--text-muted)' }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.color = 'var(--text-primary)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.color = 'var(--text-muted)';
+                  }}
+                >
+                  {item.label}
+                </a>
+              )
+            )}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -117,16 +147,30 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
               {isLight ? <MoonIcon className="w-4 h-4" /> : <SunIcon className="w-4 h-4" />}
             </button>
 
-            <a
-              href={isDetailPage ? '/#contact' : '#contact'}
-              className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 rounded-md text-xs font-semibold transition-opacity hover:opacity-90 active:opacity-80"
-              style={{
-                backgroundColor: 'var(--accent)',
-                color: 'var(--accent-contrast)'
-              }}
-            >
-              Diskusi Project
-            </a>
+            {isDetailPage ? (
+              <Link
+                to="/#contact"
+                className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 rounded-md text-xs font-semibold transition-opacity hover:opacity-90 active:opacity-80"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-contrast)'
+                }}
+              >
+                Diskusi Project
+              </Link>
+            ) : (
+              <a
+                href="#contact"
+                onClick={(e) => handleInPageScroll(e, 'contact')}
+                className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 rounded-md text-xs font-semibold transition-opacity hover:opacity-90 active:opacity-80"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-contrast)'
+                }}
+              >
+                Diskusi Project
+              </a>
+            )}
 
             <button
               ref={menuBtnRef}
@@ -174,37 +218,66 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
           }}
         >
           <div className="flex flex-col gap-1.5">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setOpenKey(null)}
-                className="min-h-[44px] px-3.5 rounded-md flex items-center text-sm font-medium border border-transparent transition-colors"
-                style={{
-                  color: 'var(--text-primary)',
-                  backgroundColor: 'var(--bg-subtle)'
-                }}
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) =>
+              isDetailPage ? (
+                <Link
+                  key={item.id}
+                  to={`/#${item.id}`}
+                  onClick={() => setOpenKey(null)}
+                  className="min-h-[44px] px-3.5 rounded-md flex items-center text-sm font-medium border border-transparent transition-colors"
+                  style={{
+                    color: 'var(--text-primary)',
+                    backgroundColor: 'var(--bg-subtle)'
+                  }}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => handleInPageScroll(e, item.id)}
+                  className="min-h-[44px] px-3.5 rounded-md flex items-center text-sm font-medium border border-transparent transition-colors"
+                  style={{
+                    color: 'var(--text-primary)',
+                    backgroundColor: 'var(--bg-subtle)'
+                  }}
+                >
+                  {item.label}
+                </a>
+              )
+            )}
           </div>
 
           <div
             className="pt-3 mt-2 border-t flex flex-wrap gap-2"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
-            <a
-              href={isDetailPage ? '/#contact' : '#contact'}
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 min-h-[44px] px-4 rounded-md inline-flex items-center justify-center text-sm font-semibold"
-              style={{
-                backgroundColor: 'var(--accent)',
-                color: 'var(--accent-contrast)'
-              }}
-            >
-              Diskusi Project
-            </a>
+            {isDetailPage ? (
+              <Link
+                to="/#contact"
+                onClick={() => setOpenKey(null)}
+                className="flex-1 min-h-[44px] px-4 rounded-md inline-flex items-center justify-center text-sm font-semibold"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-contrast)'
+                }}
+              >
+                Diskusi Project
+              </Link>
+            ) : (
+              <a
+                href="#contact"
+                onClick={(e) => handleInPageScroll(e, 'contact')}
+                className="flex-1 min-h-[44px] px-4 rounded-md inline-flex items-center justify-center text-sm font-semibold"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-contrast)'
+                }}
+              >
+                Diskusi Project
+              </a>
+            )}
           </div>
         </nav>
       )}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import About from './components/About';
 import Contact from './components/Contact';
@@ -42,6 +42,7 @@ function AppShell() {
   });
 
   const location = useLocation();
+  const isInitialMountRef = useRef(true);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -53,12 +54,28 @@ function AppShell() {
   }, [theme]);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isInitialMountRef.current) {
+      isInitialMountRef.current = false;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (!location.pathname.startsWith('/projects/') && window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+      return;
+    }
+
     if (location.hash) {
       const targetId = location.hash.slice(1);
       const el = document.getElementById(targetId);
       if (el) {
-        el.scrollIntoView();
+        el.scrollIntoView({ behavior: 'smooth' });
       }
+      window.history.replaceState(null, '', location.pathname);
     }
   }, [location.pathname, location.hash]);
 
