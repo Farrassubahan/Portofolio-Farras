@@ -14,7 +14,7 @@ export const projectsData = [
     filterKey: "Backend & API",
     role: "Maintainer & Backend Developer",
     description:
-      "Melanjutkan pemeliharaan dan pengembangan portal metrologi Quality Control, pelacakan jadwal kalibrasi alat ukur, serta pengelolaan sertifikat dengan Laravel 8 dan PostgreSQL.",
+      "Melanjutkan pengembangan portal operasional PT Asano Gear Indonesia berbasis Laravel 8 dan PostgreSQL, mulai dari penambahan fitur sesuai permintaan user, perbaikan bug pada codebase eksisting, hingga pengelolaan alat ukur QC, kalibrasi, dan sertifikat.",
     tags: ["Maintainer", "Laravel 8", "PostgreSQL"],
     techStack: ["Laravel 8", "PHP", "PostgreSQL", "Blade", "JavaScript"],
     languages: {
@@ -23,33 +23,33 @@ export const projectsData = [
       JavaScript: 14
     },
     overview: [
-      "Portal AGI merupakan sistem internal untuk kebutuhan Quality Control di lingkungan manufaktur PT Asano Gear Indonesia, khususnya dalam pencatatan alat ukur dan pemantauan jadwal kalibrasi berkala.",
-      "Sebagai maintainer, fokus saya adalah menjaga stabilitas kode yang sudah berjalan sekaligus memperluas fitur metrologi, pelacakan status kalibrasi, serta keterkaitan data sertifikat di PostgreSQL.",
-      "Pendekatan kerja pada sistem ini menekankan ketelitian relasi data, pemisahan akses pengguna sesuai peran, dan kejelasan riwayat pemeriksaan setiap alat ukur."
+      "Portal AGI adalah sistem internal PT Asano Gear Indonesia berbasis Laravel 8 dan PostgreSQL yang sebelumnya sudah dibangun dan dijalankan oleh developer terdahulu. Di sini saya tidak membuat aplikasi dari nol untuk sekadar memantau status, melainkan melanjutkan pengembangan sistem operasional yang aktif dipakai sehari-hari.",
+      "Pekerjaan utama saya berfokus pada melanjutkan fitur sesuai permintaan baru dari user (user request), menyesuaikan logika bisnis backend, serta menambah atau menyempurnakan alur pengelolaan metrologi QC, pelacakan kalibrasi alat ukur, dan sertifikat.",
+      "Selain mengerjakan permintaan fitur baru, saya juga bertanggung jawab menelusuri serta memperbaiki bug yang muncul pada modul eksisting. Tantangannya adalah membaca struktur kode yang sudah ada, memahami relasi data di PostgreSQL, lalu menerapkan perbaikan atau perubahan logika tanpa mengganggu modul lain yang sudah berjalan."
     ],
     features: [
       {
-        title: "Pelacakan Kalibrasi Alat Ukur",
-        desc: "Mencatat jadwal kalibrasi berkala, status kelayakan alat, dan riwayat pemeriksaan metrologi secara terpusat."
+        title: "Pengembangan Fitur Sesuai User Request",
+        desc: "Menerjemahkan kebutuhan baru dari pengguna internal menjadi perubahan alur logika backend, validasi input, dan query PostgreSQL."
       },
       {
-        title: "Pengelolaan Sertifikat QC",
-        desc: "Menghubungkan data instrumen ukur dengan status dan arsip sertifikat kalibrasi yang mudah ditelusuri."
+        title: "Investigasi & Perbaikan Bug Produksi",
+        desc: "Menelusuri akar masalah pada codebase warisan developer sebelumnya dan memperbaiki bug logika maupun alur data."
       },
       {
-        title: "Skema Relasional PostgreSQL",
-        desc: "Menjaga integritas data master alat ukur dan histori transaksi kalibrasi di database PostgreSQL."
+        title: "Pengelolaan Kalibrasi & Sertifikat QC",
+        desc: "Mengembangkan modul pencatatan alat ukur QC, jadwal kalibrasi berkala, serta keterkaitan data sertifikat."
       },
       {
-        title: "Pemeliharaan & Ekspansi Fitur",
-        desc: "Melanjutkan pengembangan sistem eksisting di Laravel 8 tanpa mengganggu alur kerja operasional yang sudah berjalan."
+        title: "Pemeliharaan Codebase Laravel 8 & PostgreSQL",
+        desc: "Menjaga konsistensi skema database, hak akses pengguna, dan stabilitas transaksi saat fitur terus bertambah."
       }
     ],
     flow: [
-      "Pengguna internal masuk ke portal sesuai hak akses yang dimiliki.",
-      "Sistem mengambil daftar instrumen ukur beserta status kalibrasi aktif dari PostgreSQL.",
-      "Tim QC mencatat hasil pemeriksaan metrologi terbaru dan memperbarui status sertifikat.",
-      "Riwayat perubahan tersimpan rapi untuk kebutuhan audit dan pemantauan jadwal berikutnya."
+      "Menerima laporan bug atau permintaan pengembangan fitur baru (user request) dari pengguna internal.",
+      "Membaca kode eksisting di Laravel 8 serta memeriksa relasi tabel dan aturan data di PostgreSQL.",
+      "Mengimplementasikan perbaikan bug atau logika fitur baru beserta validasi dan pengecekan hak akses.",
+      "Menguji alur transaksi secara menyeluruh agar modul baru maupun modul lama tetap berjalan normal."
     ]
   },
   {

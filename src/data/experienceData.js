@@ -346,7 +346,7 @@ export const backendSandboxPipelines = [
     projectId: "portal-agi",
     projectLabel: "Portal AGI - Alat Ukur QC",
     stack: "Laravel 8 · PostgreSQL · Enterprise Portal",
-    summary: "Pemeliharaan dan pengembangan alur pencatatan alat ukur QC, jadwal kalibrasi berkala, serta penerbitan status sertifikat terintegrasi PostgreSQL.",
+    summary: "Melanjutkan pengembangan sistem warisan developer sebelumnya di Laravel 8 dan PostgreSQL: menangani permintaan fitur baru (user request), memperbaiki bug alur data, serta memperbarui pencatatan kalibrasi alat ukur QC dan sertifikat.",
     requestSample: {
       headers: {
         "X-Role-Guard": "qc-maintainer",
