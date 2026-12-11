@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { workflowSteps } from '../data/workflowData';
 import { CheckMarkIcon } from './Icons';
+import ScrollReveal from './ScrollReveal';
 
 export default function Workflow() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -33,19 +34,22 @@ export default function Workflow() {
       }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-        <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-mono font-semibold" style={{ color: 'var(--accent)' }}>
-            WORKFLOW.PIPELINE (6 tahapan)
-          </p>
-          <h2 className="heading-section font-extrabold" style={{ color: 'var(--text-primary)' }}>
-            Alur Kerja Saya Saat Membangun Sistem
-          </h2>
-          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            Pilih setiap tahap untuk melihat bagaimana saya memetakan kebutuhan dari skema database dan kontrak API hingga pengujian serta pemantauan setelah rilis.
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-mono font-semibold" style={{ color: 'var(--accent)' }}>
+              WORKFLOW.PIPELINE (6 tahapan)
+            </p>
+            <h2 className="heading-section font-extrabold" style={{ color: 'var(--text-primary)' }}>
+              Alur Kerja Saya Saat Membangun Sistem
+            </h2>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              Pilih setiap tahap untuk melihat bagaimana saya memetakan kebutuhan dari skema database dan kontrak API hingga pengujian serta pemantauan setelah rilis.
+            </p>
+          </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <ScrollReveal delay={90}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Stage selector rail */}
           <div
             role="tablist"
@@ -220,6 +224,7 @@ export default function Workflow() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

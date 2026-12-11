@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { engineeringFocusTabs, userProfile } from '../data/experienceData';
 import { projectsData } from '../data/projectsData';
 import { CheckMarkIcon, ExternalCueIcon, GithubIcon } from './Icons';
+import ScrollReveal from './ScrollReveal';
 
 export default function About() {
   const [activeTabIdx, setActiveTabIdx] = useState(0);
@@ -39,16 +40,19 @@ export default function About() {
       }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-        <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-mono font-semibold" style={{ color: 'var(--accent)' }}>
-            ABOUT.ENGINEERING
-          </p>
-          <h2 className="heading-section font-extrabold" style={{ color: 'var(--text-primary)' }}>
-            Tentang Saya &amp; Fokus Teknis
-          </h2>
-        </div>
+        <ScrollReveal>
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-mono font-semibold" style={{ color: 'var(--accent)' }}>
+              ABOUT.ENGINEERING
+            </p>
+            <h2 className="heading-section font-extrabold" style={{ color: 'var(--text-primary)' }}>
+              Tentang Saya &amp; Fokus Teknis
+            </h2>
+          </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <ScrollReveal delay={90}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Narrative */}
           <div className="lg:col-span-6 min-w-0 space-y-4 text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             {userProfile.aboutParagraphs.map((para) => (
@@ -189,6 +193,7 @@ export default function About() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );
