@@ -5,6 +5,8 @@ import { userProfile } from '../data/experienceData';
 import { CloseMarkIcon, ExternalCueIcon, GithubIcon, SearchIcon } from './Icons';
 import ScrollReveal from './ScrollReveal';
 
+const ITEMS_PER_PAGE = 3;
+
 function LanguageBar({ languages }) {
   if (!languages) return null;
   const entries = Object.entries(languages);
@@ -56,6 +58,7 @@ export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('Semua');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewLayout, setViewLayout] = useState('cards'); // 'cards' | 'list'
+  const [currentPage, setCurrentPage] = useState(1);
 
   const categoryCounts = useMemo(() => {
     const counts = { Semua: projectsData.length };
@@ -82,9 +85,27 @@ export default function Projects() {
     });
   }, [activeCategory, searchQuery]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedProjects = filteredProjects.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const rangeStart = filteredProjects.length === 0 ? 0 : startIndex + 1;
+  const rangeEnd = Math.min(startIndex + ITEMS_PER_PAGE, filteredProjects.length);
+
+  const handleCategoryChange = (cat) => {
+    setActiveCategory(cat);
+    setCurrentPage(1);
+  };
+
+  const handleSearchChange = (value) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+  };
+
   const handleResetFilters = () => {
     setActiveCategory('Semua');
     setSearchQuery('');
+    setCurrentPage(1);
   };
 
   return (
@@ -150,7 +171,7 @@ export default function Projects() {
                     <button
                       key={cat}
                       type="button"
-                      onClick={() => setActiveCategory(cat)}
+                      onClick={() => handleCategoryChange(cat)}
                       aria-pressed={isActive}
                       className="min-h-[44px] px-3.5 rounded-md border text-xs font-semibold inline-flex items-center gap-2 transition-colors"
                       style={{
@@ -181,7 +202,7 @@ export default function Projects() {
                     id="project-search"
                     type="text"
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => handleSearchChange(e.target.value)}
                     placeholder="Cari Laravel, Go, PHP..."
                     className="w-full min-h-[44px] pl-9 pr-10 rounded-md border text-xs"
                     style={{
@@ -193,7 +214,7 @@ export default function Projects() {
                   {searchQuery && (
                     <button
                       type="button"
-                      onClick={() => setSearchQuery('')}
+                      onClick={() => handleSearchChange('')}
                       aria-label="Hapus kata kunci pencarian"
                       className="min-h-[44px] min-w-[44px] absolute right-0 top-1/2 -translate-y-1/2 flex items-center justify-center"
                       style={{ color: 'var(--text-muted)' }}
@@ -243,9 +264,9 @@ export default function Projects() {
             {/* Count Summary */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
               <span>
-                Menampilkan {filteredProjects.length} dari {projectsData.length} project
-                {activeCategory !== 'Semua' ? ` pada kategori ${activeCategory}` : ''}
-                {searchQuery.trim() ? ` untuk kata kunci "${searchQuery.trim()}"` : ''}.
+                Menampilkan {rangeStart}-{rangeEnd} dari {filteredProjects.length} project
+                {activeCategory !== 'Semua' ? ` (${activeCategory})` : ''}
+                {searchQuery.trim() ? ` untuk "${searchQuery.trim()}"` : ''}.
               </span>
               {(activeCategory !== 'Semua' || searchQuery.trim()) && (
                 <button
@@ -287,8 +308,8 @@ export default function Projects() {
                 </button>
               </div>
             ) : viewLayout === 'cards' ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {filteredProjects.map((project) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {paginatedProjects.map((project) => (
                   <article
                     key={project.id}
                     className="min-w-0 rounded-xl border p-5 flex flex-col justify-between gap-4 transition-colors"
@@ -386,7 +407,7 @@ export default function Projects() {
               </div>
             ) : (
               <div className="divide-y rounded-lg border" style={{ borderColor: 'var(--border-subtle)' }}>
-                {filteredProjects.map((project) => (
+                {paginatedProjects.map((project) => (
                   <article
                     key={project.id}
                     className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
@@ -460,6 +481,72 @@ export default function Projects() {
                     </div>
                   </article>
                 ))}
+              </div>
+            )}
+
+            {/* Pagination Controls */}
+            {filteredProjects.length > 0 && (
+              <div
+                className="pt-4 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <div className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
+                  Halaman {safePage} dari {totalPages} · Maksimal {ITEMS_PER_PAGE} project per halaman
+                </div>
+
+                {totalPages > 1 && (
+                  <nav aria-label="Navigasi halaman project" className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                      disabled={safePage <= 1}
+                      className="min-h-[44px] px-3.5 rounded-md border text-xs font-semibold transition-opacity disabled:opacity-45"
+                      style={{
+                        backgroundColor: 'var(--bg-recessed)',
+                        borderColor: 'var(--border-control)',
+                        color: 'var(--text-primary)'
+                      }}
+                    >
+                      Sebelumnya
+                    </button>
+
+                    {Array.from({ length: totalPages }, (_, idx) => {
+                      const pageNum = idx + 1;
+                      const isCurrent = pageNum === safePage;
+                      return (
+                        <button
+                          key={pageNum}
+                          type="button"
+                          onClick={() => setCurrentPage(pageNum)}
+                          aria-label={`Halaman ${pageNum}`}
+                          aria-current={isCurrent ? 'page' : undefined}
+                          className="min-h-[44px] min-w-[44px] px-3 rounded-md border text-xs font-mono font-semibold transition-colors"
+                          style={{
+                            backgroundColor: isCurrent ? 'var(--accent)' : 'var(--bg-recessed)',
+                            borderColor: isCurrent ? 'var(--accent)' : 'var(--border-control)',
+                            color: isCurrent ? 'var(--accent-contrast)' : 'var(--text-secondary)'
+                          }}
+                        >
+                          {pageNum}
+                        </button>
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                      disabled={safePage >= totalPages}
+                      className="min-h-[44px] px-3.5 rounded-md border text-xs font-semibold transition-opacity disabled:opacity-45"
+                      style={{
+                        backgroundColor: 'var(--bg-recessed)',
+                        borderColor: 'var(--border-control)',
+                        color: 'var(--text-primary)'
+                      }}
+                    >
+                      Berikutnya
+                    </button>
+                  </nav>
+                )}
               </div>
             )}
           </div>
