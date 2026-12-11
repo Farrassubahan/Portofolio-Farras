@@ -50,7 +50,7 @@ export default function About() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Narrative */}
-          <div className="lg:col-span-6 space-y-4 text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          <div className="lg:col-span-6 min-w-0 space-y-4 text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             {userProfile.aboutParagraphs.map((para) => (
               <p key={para}>{para}</p>
             ))}
@@ -82,7 +82,7 @@ export default function About() {
 
           {/* Interactive Focus Tabs */}
           <div
-            className="lg:col-span-6 rounded-xl border overflow-hidden"
+            className="lg:col-span-6 min-w-0 rounded-xl border overflow-hidden"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-control)'

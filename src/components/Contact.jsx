@@ -95,7 +95,7 @@ export default function Contact({ onCopyEmail }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Direct Links */}
           <div
-            className="lg:col-span-5 rounded-xl border p-5 space-y-5"
+            className="lg:col-span-5 min-w-0 rounded-xl border p-5 space-y-5"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)'
@@ -193,7 +193,7 @@ export default function Contact({ onCopyEmail }) {
 
           {/* Right Column: Accessible Form */}
           <div
-            className="lg:col-span-7 rounded-xl border p-5 sm:p-6 space-y-5"
+            className="lg:col-span-7 min-w-0 rounded-xl border p-5 sm:p-6 space-y-5"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-control)'
