@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { userProfile } from '../data/experienceData';
 import { CloseMarkIcon, GithubIcon, MoonIcon, SunIcon } from './Icons';
+import { smoothScrollToElement, smoothScrollToTop } from '../utils/scroll';
 
 const NAV_ITEMS = [
   { label: 'Overview', id: 'overview' },
@@ -35,14 +36,7 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
   const handleInPageScroll = (e, targetId) => {
     e.preventDefault();
     setOpenKey(null);
-    if (targetId === 'overview') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    smoothScrollToElement(targetId, 850);
   };
 
   const isLight = theme === 'light';
@@ -62,7 +56,7 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
             to="/"
             onClick={() => {
               if (!isDetailPage) {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                smoothScrollToTop(750);
               }
             }}
             className="inline-flex items-center gap-2 min-h-[44px] text-base sm:text-lg font-bold tracking-tight transition-opacity hover:opacity-85"
