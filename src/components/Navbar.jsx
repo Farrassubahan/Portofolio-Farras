@@ -1,93 +1,214 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { userProfile } from '../data/experienceData';
+import { CloseMarkIcon, GithubIcon, MoonIcon, SunIcon } from './Icons';
 
-export default function Navbar() {
+export default function Navbar({ theme = 'dark', onToggleTheme }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const menuBtnRef = useRef(null);
 
   const isDetailPage = location.pathname.startsWith('/projects/');
 
   const navLinks = [
-    { label: 'Home', href: isDetailPage ? '/#overview' : '#overview' },
-    { label: 'Projects', href: isDetailPage ? '/#projects' : '#projects' },
-    { label: 'Workflow', href: isDetailPage ? '/#workflow' : '#workflow' },
-    { label: 'About', href: isDetailPage ? '/#about' : '#about' },
-    { label: 'Contact', href: isDetailPage ? '/#contact' : '#contact' }
+    { label: 'Overview', href: isDetailPage ? '/#overview' : '#overview' },
+    { label: 'Project', href: isDetailPage ? '/#projects' : '#projects' },
+    { label: 'Alur Kerja', href: isDetailPage ? '/#workflow' : '#workflow' },
+    { label: 'Tech Stack', href: isDetailPage ? '/#skills' : '#skills' },
+    { label: 'Kontak', href: isDetailPage ? '/#contact' : '#contact' }
   ];
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
+  const isLight = theme === 'light';
+
   return (
-    <header className="sticky top-0 z-40 bg-[#0d1117]/85 backdrop-blur-md border-b border-[#30363d] text-[#e6edf3]">
+    <header
+      className="sticky top-0 z-40 border-b backdrop-blur-md"
+      style={{
+        backgroundColor: 'var(--navbar-bg)',
+        borderColor: 'var(--border-subtle)',
+        color: 'var(--text-primary)'
+      }}
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16">
-          
-          {/* Logo Brand: Farras.dev */}
+        <div className="flex items-center justify-between h-16 gap-3">
           <Link
             to="/"
-            className="flex items-center gap-2 group text-base sm:text-lg font-bold tracking-tight text-white hover:text-[#58a6ff] transition-colors"
+            className="inline-flex items-center gap-2 min-h-[44px] text-base sm:text-lg font-bold tracking-tight transition-opacity hover:opacity-85"
+            style={{ color: 'var(--text-primary)' }}
           >
-            <span>Farras<span className="text-[#58a6ff]">.dev</span></span>
+            <span
+              className="w-7 h-7 rounded-md border flex items-center justify-center font-mono text-xs font-bold"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-accent)',
+                color: 'var(--accent)'
+              }}
+              aria-hidden="true"
+            >
+              FS
+            </span>
+            <span>
+              Farras<span style={{ color: 'var(--accent)' }}>.dev</span>
+            </span>
           </Link>
 
-          {/* Center Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+          <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-[#8b949e] hover:text-[#e6edf3] transition-colors"
+                className="min-h-[44px] px-3 inline-flex items-center rounded-md text-sm font-medium transition-colors hover:opacity-100"
+                style={{ color: 'var(--text-muted)' }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = 'var(--text-primary)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = 'var(--text-muted)';
+                }}
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Right Action: Let's talk ↗ Button (Mirip Web Siraj) */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#e6edf3] text-black text-xs font-semibold tracking-wide transition-all duration-200 shadow-sm"
+              href={userProfile.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Buka profil GitHub Farrassubahan di tab baru"
+              className="min-h-[44px] min-w-[44px] px-2.5 inline-flex items-center justify-center gap-2 rounded-md border text-xs font-medium transition-colors"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-control)',
+                color: 'var(--text-secondary)'
+              }}
             >
-              <span>Let's talk</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <GithubIcon className="w-4 h-4" />
+              <span className="hidden xl:inline font-mono">@Farrassubahan</span>
             </a>
-          </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-[#8b949e] hover:text-[#e6edf3] hover:bg-[#161b22] rounded-md transition-colors"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={isLight ? 'Aktifkan mode gelap' : 'Aktifkan mode terang'}
+              aria-pressed={isLight}
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-md border transition-colors"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-control)',
+                color: 'var(--text-primary)'
+              }}
+            >
+              {isLight ? <MoonIcon className="w-4 h-4" /> : <SunIcon className="w-4 h-4" />}
+            </button>
+
+            <a
+              href={isDetailPage ? '/#contact' : '#contact'}
+              className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 rounded-md text-xs font-semibold transition-opacity hover:opacity-90 active:opacity-80"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: 'var(--accent-contrast)'
+              }}
+            >
+              Diskusi Project
+            </a>
+
+            <button
+              ref={menuBtnRef}
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+              className="lg:hidden min-h-[44px] min-w-[44px] px-3 inline-flex items-center gap-2 rounded-md border text-xs font-semibold transition-colors"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-control)',
+                color: 'var(--text-primary)'
+              }}
+            >
+              {mobileMenuOpen ? (
+                <CloseMarkIcon className="w-4 h-4" />
+              ) : (
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              )}
+              <span>{mobileMenuOpen ? 'Tutup' : 'Menu'}</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#161b22] border-b border-[#30363d] px-4 py-3 space-y-2 text-sm">
-          {navLinks.map((link) => (
+        <nav
+          id="mobile-nav-drawer"
+          aria-label="Navigasi seluler"
+          className="lg:hidden border-t px-4 py-4 space-y-2"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--border-subtle)'
+          }}
+        >
+          <div className="flex flex-col gap-1.5">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="min-h-[44px] px-3.5 rounded-md flex items-center text-sm font-medium border border-transparent transition-colors"
+                style={{
+                  color: 'var(--text-primary)',
+                  backgroundColor: 'var(--bg-subtle)'
+                }}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          <div
+            className="pt-3 mt-2 border-t flex flex-wrap gap-2"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
             <a
-              key={link.label}
-              href={link.href}
+              href={isDetailPage ? '/#contact' : '#contact'}
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-md text-[#c9d1d9] hover:bg-[#21262d] font-medium"
+              className="flex-1 min-h-[44px] px-4 rounded-md inline-flex items-center justify-center text-sm font-semibold"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: 'var(--accent-contrast)'
+              }}
             >
-              {link.label}
-            </a>
-          ))}
-          <div className="pt-2 border-t border-[#30363d]">
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-center py-2 text-xs font-semibold rounded-full bg-white text-black"
-            >
-              Let's talk ↗
+              Diskusi Project
             </a>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
