@@ -50,7 +50,7 @@ export default function Workflow() {
           <div
             role="tablist"
             aria-label="Tahapan alur kerja pengembangan"
-            className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"
+            className="lg:col-span-5 min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"
           >
             {workflowSteps.map((step, idx) => {
               const isSelected = idx === activeIdx;
@@ -104,7 +104,7 @@ export default function Workflow() {
             role="tabpanel"
             id={`workflow-panel-${current.step}`}
             aria-labelledby={`workflow-tab-${current.step}`}
-            className="lg:col-span-7 rounded-xl border p-5 sm:p-7 space-y-6"
+            className="lg:col-span-7 min-w-0 rounded-xl border p-5 sm:p-7 space-y-6"
             style={{
               backgroundColor: 'var(--bg-canvas)',
               borderColor: 'var(--border-control)'

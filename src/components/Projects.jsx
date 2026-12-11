@@ -146,7 +146,7 @@ export default function Projects() {
               return (
                 <article
                   key={project.id}
-                  className={`rounded-xl border p-5 sm:p-6 flex flex-col justify-between gap-5 ${
+                  className={`min-w-0 rounded-xl border p-5 sm:p-6 flex flex-col justify-between gap-5 ${
                     isPrimary ? 'md:col-span-2 lg:col-span-6' : 'lg:col-span-3'
                   }`}
                   style={{
@@ -403,7 +403,7 @@ export default function Projects() {
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
-                  className="rounded-lg border p-4 flex flex-col justify-between gap-4 transition-colors"
+                  className="min-w-0 rounded-lg border p-4 flex flex-col justify-between gap-4 transition-colors"
                   style={{
                     backgroundColor: 'var(--bg-recessed)',
                     borderColor: 'var(--border-subtle)'
@@ -485,7 +485,7 @@ export default function Projects() {
               ))}
             </div>
           ) : (
-            <div className="divide-y rounded-lg border overflow-hidden" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="divide-y rounded-lg border" style={{ borderColor: 'var(--border-subtle)' }}>
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
@@ -529,7 +529,7 @@ export default function Projects() {
                       <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                         {project.description}
                       </p>
-                      <div className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                      <div className="text-[11px] font-mono break-words" style={{ color: 'var(--text-muted)' }}>
                         {project.repo} · {project.tags.join(' / ')}
                       </div>
                     </div>
