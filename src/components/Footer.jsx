@@ -1,60 +1,79 @@
 import React from 'react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { useLocation } from 'react-router-dom';
 import { userProfile } from '../data/experienceData';
 
 export default function Footer({ onCopyEmail }) {
+  const location = useLocation();
+  const isDetailPage = location.pathname.startsWith('/projects/');
+
+  const sectionLinks = [
+    { label: 'Overview', href: isDetailPage ? '/#overview' : '#overview' },
+    { label: 'Project', href: isDetailPage ? '/#projects' : '#projects' },
+    { label: 'Alur Kerja', href: isDetailPage ? '/#workflow' : '#workflow' },
+    { label: 'Tech Stack', href: isDetailPage ? '/#skills' : '#skills' },
+    { label: 'Kontak', href: isDetailPage ? '/#contact' : '#contact' }
+  ];
+
   return (
-    <footer className="border-t border-[#30363d] bg-[#0d1117] py-10 text-xs text-[#8b949e]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        
-        {/* Left: Brand & copyright */}
-        <div className="flex items-center gap-2">
-          <span className="font-bold text-white">Farras<span className="text-[#58a6ff]">.dev</span></span>
-          <span>•</span>
-          <span>
-            © {new Date().getFullYear()} {userProfile.name}
-          </span>
+    <footer
+      className="border-t py-8 text-xs"
+      style={{
+        backgroundColor: 'var(--bg-surface)',
+        borderColor: 'var(--border-subtle)',
+        color: 'var(--text-muted)'
+      }}
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="space-y-1">
+          <div className="font-bold text-sm" style={{ color: 'var(--text-primary)' }}>
+            Farras<span style={{ color: 'var(--accent)' }}>.dev</span>
+          </div>
+          <p>
+            © {new Date().getFullYear()} {userProfile.name}. {userProfile.location}.
+          </p>
         </div>
 
-        {/* Center / Navigation links */}
-        <div className="flex items-center gap-4 text-xs font-medium">
-          <a href="#overview" className="hover:text-[#58a6ff] transition-colors">Overview</a>
-          <a href="#projects" className="hover:text-[#58a6ff] transition-colors">Projects</a>
-          <a href="#workflow" className="hover:text-[#58a6ff] transition-colors">Alur Kerja</a>
-          <a href="#skills" className="hover:text-[#58a6ff] transition-colors">Skills</a>
-          <a href="#contact" className="hover:text-[#58a6ff] transition-colors">Contact</a>
-        </div>
+        <nav aria-label="Navigasi footer" className="flex flex-wrap items-center gap-1">
+          {sectionLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className="min-h-[44px] px-2.5 inline-flex items-center font-medium hover:underline"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
-        {/* Right: Direct external links */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <a
             href={userProfile.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#e6edf3] transition-colors"
-            title="GitHub"
+            className="min-h-[44px] px-2.5 inline-flex items-center font-mono hover:underline"
+            style={{ color: 'var(--accent)' }}
           >
             GitHub
           </a>
-          <span>•</span>
           <a
             href={userProfile.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#e6edf3] transition-colors"
-            title="LinkedIn"
+            className="min-h-[44px] px-2.5 inline-flex items-center font-mono hover:underline"
+            style={{ color: 'var(--text-secondary)' }}
           >
             LinkedIn
           </a>
-          <span>•</span>
           <button
-            onClick={() => onCopyEmail(userProfile.email)}
-            className="hover:text-[#e6edf3] transition-colors cursor-pointer"
+            type="button"
+            onClick={() => onCopyEmail && onCopyEmail(userProfile.email)}
+            className="min-h-[44px] px-2.5 inline-flex items-center font-mono hover:underline"
+            style={{ color: 'var(--text-secondary)' }}
           >
-            Email
+            Salin Email
           </button>
         </div>
-
       </div>
     </footer>
   );
