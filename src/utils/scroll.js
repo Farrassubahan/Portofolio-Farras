@@ -29,7 +29,7 @@ export function smoothScrollToY(targetY, duration = 850) {
     const progress = Math.min(elapsed / duration, 1);
     const eased = easeInOutCubic(progress);
 
-    window.scrollTo(0, Math.round(startY + distance * eased));
+    window.scrollTo({ top: Math.round(startY + distance * eased), behavior: 'instant' });
 
     if (progress < 1) {
       window.requestAnimationFrame(step);

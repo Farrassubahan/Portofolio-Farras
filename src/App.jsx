@@ -10,6 +10,7 @@ import Skills from './components/Skills';
 import Toast from './components/Toast';
 import Workflow from './components/Workflow';
 import ProjectDetailPage from './pages/ProjectDetailPage';
+import { smoothScrollToElement } from './utils/scroll';
 
 function HomePage({ onCopyEmail }) {
   useEffect(() => {
@@ -71,10 +72,9 @@ function AppShell() {
 
     if (location.hash) {
       const targetId = location.hash.slice(1);
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
+      setTimeout(() => {
+        smoothScrollToElement(targetId, 850);
+      }, 40);
       window.history.replaceState(null, '', location.pathname);
     }
   }, [location.pathname, location.hash]);
