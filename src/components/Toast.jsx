@@ -1,21 +1,52 @@
-import React from 'react';
-import { Check, X } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { CheckMarkIcon, CloseMarkIcon } from './Icons';
 
 export default function Toast({ show, message, onClose }) {
+  useEffect(() => {
+    if (!show) return undefined;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [show, onClose]);
+
   if (!show) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-3.5 py-2.5 bg-[#161b22] border border-[#30363d] text-[#e6edf3] rounded-md shadow-xl text-xs font-mono">
-      <div className="w-4 h-4 rounded-full bg-[#238636] flex items-center justify-center shrink-0">
-        <Check className="w-2.5 h-2.5 text-white" />
+    <div
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      className="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg border text-xs font-mono"
+      style={{
+        backgroundColor: 'var(--bg-surface)',
+        borderColor: 'var(--border-control)',
+        color: 'var(--text-primary)',
+        boxShadow: 'var(--shadow-elevated)'
+      }}
+    >
+      <div className="flex items-center gap-2.5 min-w-0">
+        <span
+          className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
+          style={{
+            backgroundColor: 'var(--status-ok-soft)',
+            color: 'var(--status-ok)'
+          }}
+        >
+          <CheckMarkIcon className="w-3 h-3" />
+        </span>
+        <span className="truncate">{message}</span>
       </div>
-      <span className="text-[#c9d1d9]">{message}</span>
+
       <button
+        type="button"
         onClick={onClose}
-        className="p-1 hover:bg-[#21262d] text-[#8b949e] hover:text-[#e6edf3] rounded transition-colors ml-1 cursor-pointer"
-        aria-label="Tutup"
+        aria-label="Tutup notifikasi"
+        className="min-h-[44px] min-w-[44px] -my-2 -mr-2 flex items-center justify-center rounded-md transition-colors hover:opacity-80"
+        style={{ color: 'var(--text-muted)' }}
       >
-        <X className="w-3.5 h-3.5" />
+        <CloseMarkIcon className="w-4 h-4" />
       </button>
     </div>
   );
