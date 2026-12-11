@@ -1,68 +1,86 @@
 export const workflowSteps = [
   {
     step: "01",
-    title: "Research & Kebutuhan Fitur",
-    badge: "Tahap Awal",
-    description: "Mencari tahu kebutuhan apa saja yang diperlukan dalam project, memahami masalah yang ingin diselesaikan, serta mendata daftar fitur utama yang wajib ada.",
+    title: "Pemetaan Kebutuhan & Batasan Fitur",
+    badge: "Analisis",
+    focus: "Menyamakan pemahaman soal masalah inti sebelum memilih struktur teknis.",
+    backendArtifact: "Daftar aktor, aturan bisnis, dan ruang lingkup MVP",
+    description:
+      "Menggali kebutuhan utama aplikasi, siapa saja peran penggunanya, dan aturan bisnis apa yang tidak boleh dilanggar agar pengerjaan tetap fokus.",
     deliverables: [
-      "Mengumpulkan requirements dari klien atau ide project",
-      "Mencatat user story (siapa yang pakai dan apa tujuannya)",
-      "Menentukan batasan fitur (MVP) agar pengerjaan fokus dan terarah"
+      "Merangkum daftar fitur inti dan batasan hak akses tiap peran",
+      "Memetakan skenario gagal atau edge case yang perlu ditangani sistem",
+      "Menentukan alur prioritas dari fungsi backend yang paling krusial"
     ]
   },
   {
     step: "02",
-    title: "Planning & Pemetaan Alur",
+    title: "Desain Skema Database & Kontrak API",
     badge: "Arsitektur",
-    description: "Menentukan planning alur mana yang akan dikerjakan lebih awal, memetakan relasi data/database sederhana, dan menakar seberapa kompleks halaman-halaman yang akan dibuat.",
+    focus: "Menentukan bentuk data dan kontrak endpoint sejak awal supaya frontend dan backend sejalan.",
+    backendArtifact: "Skema tabel relasional, relasi foreign key, dan daftar endpoint JSON",
+    description:
+      "Merancang struktur tabel database beserta relasinya, lalu menyusun format request, response, dan kode status HTTP sebelum menulis banyak logika.",
     deliverables: [
-      "Menyusun alur kerja (flowchart / user flow) dari awal sampai akhir",
-      "Merancang struktur tabel database & relasi dasarnya",
-      "Membuat timeline prioritas: fitur inti dulu, baru fitur pendukung"
+      "Menyusun tabel, tipe data, indeks, dan relasi di MySQL atau PostgreSQL",
+      "Menentukan struktur endpoint REST API (method, payload, dan error response)",
+      "Memetakan alur data mulai dari input pengguna hingga status akhir tersimpan"
     ]
   },
   {
     step: "03",
-    title: "Desain Halaman UI/UX",
-    badge: "Tampilan",
-    description: "Merancang tata letak (wireframe) dan tampilan antarmuka halaman agar rapi, intuitif, nyaman dilihat, dan mudah dipakai oleh pengguna umum.",
+    title: "Implementasi Logika Backend",
+    badge: "Server",
+    focus: "Menulis alur backend yang bersih, tervalidasi, dan tahan terhadap input yang tidak terduga.",
+    backendArtifact: "Routing, middleware auth, validasi request, dan transaction logic",
+    description:
+      "Membangun fondasi logika di sisi server: autentikasi, validasi request, pemrosesan transaksi database, atau worker queue menggunakan Laravel, PHP, maupun Go.",
     deliverables: [
-      "Eksplorasi layout yang bersih dan tidak membingungkan",
-      "Memastikan tampilan responsif di layar HP dan monitor laptop",
-      "Menentukan konsistensi warna, tombol, dan tipografi"
+      "Implementasi autentikasi dan otorisasi (JWT, session guard, atau RBAC)",
+      "Menulis logika bisnis terstruktur dengan penanganan error yang jelas",
+      "Menangani integrasi pihak ketiga seperti Midtrans webhook atau worker queue"
     ]
   },
   {
     step: "04",
-    title: "Development (Coding)",
-    badge: "Eksekusi",
-    description: "Building with clean code, modular architecture, and best practices. Menulis kode terstruktur dengan memanfaatkan tool modern dan bantuan AI untuk mempercepat implementasi logika & flow.",
+    title: "Antarmuka Frontend & Integrasi",
+    badge: "Client",
+    focus: "Menyambungkan logic server ke tampilan yang rapi, responsif, dan jelas statusnya.",
+    backendArtifact: "Konsumsi API, feedback loading/error state, dan tampilan responsif",
+    description:
+      "Menghubungkan endpoint atau controller ke tampilan Blade, React, maupun React Native agar pengguna mendapat umpan balik yang jelas saat berinteraksi.",
     deliverables: [
-      "Setup struktur project yang rapi (MVC / modular component)",
-      "Implementasi backend: routing, controller, validasi, dan query database",
-      "Slicing frontend yang presisi menggunakan Tailwind CSS dan Blade/React"
+      "Menampilkan loading state, empty state, dan pesan error yang informatif",
+      "Menjaga tata letak tetap nyaman dipakai di layar ponsel maupun desktop",
+      "Memastikan alur formulir dan navigasi selaras dengan kontrak data backend"
     ]
   },
   {
     step: "05",
-    title: "Testing & Bug Fixing",
+    title: "Pengujian Edge Case & Validasi",
     badge: "Uji Coba",
-    description: "Melakukan pengujian menyeluruh pada fungsionalitas web sebelum rilis, memastikan tidak ada form yang jebol atau alur yang macet di tengah jalan.",
+    focus: "Menguji skenario tidak ideal sebelum kode dianggap siap pakai.",
+    backendArtifact: "Uji endpoint via Postman, cek validasi, dan verifikasi alur UI",
+    description:
+      "Menguji setiap endpoint dan form dengan data valid maupun tidak valid untuk memastikan tidak ada logika yang bocor atau alur yang berhenti di tengah jalan.",
     deliverables: [
-      "Uji coba form input, validasi error, dan proses simpan data",
-      "Mengecek tampilan responsif di berbagai resolusi layar browser",
-      "Memperbaiki bug atau logika alur yang belum sesuai kebutuhan"
+      "Menguji endpoint, header auth, dan payload error melalui Postman",
+      "Memeriksa ulang kasus bentrok data, input kosong, dan izin akses peran",
+      "Menjalankan build serta mengecek tampilan dan kontrol keyboard di berbagai ukuran layar"
     ]
   },
   {
     step: "06",
-    title: "Deployment & Monitoring",
-    badge: "Go Live",
-    description: "Deploy aplikasi web ke layanan hosting atau cloud platform, konfigurasi domain/SSL, serta memonitor agar web berjalan stabil saat diakses publik.",
+    title: "Deployment & Pemantauan Stabilitas",
+    badge: "Rilis",
+    focus: "Menyiapkan environment produksi yang rapi serta memantau log setelah rilis.",
+    backendArtifact: "Konfigurasi .env produksi, migrasi database, dan pengecekan pasca-rilis",
+    description:
+      "Menyiapkan konfigurasi environment, migrasi skema database, dan build produksi agar aplikasi berjalan stabil serta mudah dirawat ke depannya.",
     deliverables: [
-      "Setup environment produksi (Vercel, VPS, atau shared hosting)",
-      "Konfigurasi database produksi dan environment (.env)",
-      "Pemeriksaan akhir untuk memastikan semua fitur online berjalan lancar"
+      "Mengatur variabel environment, koneksi database, dan build aset produksi",
+      "Memastikan rute SPA atau server berjalan normal tanpa error 404 atau CORS",
+      "Melakukan pemeriksaan log dan fungsi inti setelah aplikasi dapat diakses"
     ]
   }
 ];
