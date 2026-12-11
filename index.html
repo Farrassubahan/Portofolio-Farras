@@ -1,18 +1,30 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muhammad Farras Subahan (@Farrassubahan) - Web Developer Portfolio</title>
-    <meta name="description" content="Portofolio web Muhammad Farras Subahan, web developer yang fokus membangun aplikasi web dengan Laravel, PHP, dan Tailwind CSS." />
-    
-    <!-- Open Graph -->
+    <title>Muhammad Farras Subahan (@Farrassubahan) | Backend &amp; Full-Stack Web Developer</title>
+    <meta
+      name="description"
+      content="Portofolio Muhammad Farras Subahan (@Farrassubahan), Backend & Full-Stack Web Developer yang fokus pada arsitektur API, logika server, skema database, dan sistem web Laravel, Go, serta React."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Muhammad Farras Subahan (@Farrassubahan) - Web Developer" />
-    <meta property="og:description" content="Web developer yang fokus pada Laravel, PHP, dan Tailwind CSS." />
+    <meta property="og:title" content="Muhammad Farras Subahan (@Farrassubahan) | Backend & Full-Stack Web Developer" />
+    <meta
+      property="og:description"
+      content="Portofolio Muhammad Farras Subahan: arsitektur backend, REST API, antrean job asynchronous, dan sistem web."
+    />
+    <script>
+      try {
+        var saved = localStorage.getItem('farras-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-[#0d1117] text-[#e6edf3]">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
