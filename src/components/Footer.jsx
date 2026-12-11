@@ -2,6 +2,8 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { userProfile } from '../data/experienceData';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function Footer({ onCopyEmail }) {
   const location = useLocation();
   const isDetailPage = location.pathname.startsWith('/projects/');
@@ -29,7 +31,7 @@ export default function Footer({ onCopyEmail }) {
             Farras<span style={{ color: 'var(--accent)' }}>.dev</span>
           </div>
           <p>
-            © {new Date().getFullYear()} {userProfile.name}. {userProfile.location}.
+            © {CURRENT_YEAR} {userProfile.name}. {userProfile.location}.
           </p>
         </div>
 

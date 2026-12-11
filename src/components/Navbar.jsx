@@ -4,10 +4,12 @@ import { userProfile } from '../data/experienceData';
 import { CloseMarkIcon, GithubIcon, MoonIcon, SunIcon } from './Icons';
 
 export default function Navbar({ theme = 'dark', onToggleTheme }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openKey, setOpenKey] = useState(null);
   const location = useLocation();
   const menuBtnRef = useRef(null);
 
+  const routeKey = `${location.pathname}${location.hash}`;
+  const mobileMenuOpen = openKey === routeKey;
   const isDetailPage = location.pathname.startsWith('/projects/');
 
   const navLinks = [
@@ -19,14 +21,10 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
   ];
 
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [location.pathname, location.hash]);
-
-  useEffect(() => {
     if (!mobileMenuOpen) return undefined;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setMobileMenuOpen(false);
+        setOpenKey(null);
         menuBtnRef.current?.focus();
       }
     };
@@ -133,7 +131,7 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
             <button
               ref={menuBtnRef}
               type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              onClick={() => setOpenKey((prev) => (prev === routeKey ? null : routeKey))}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
@@ -180,7 +178,7 @@ export default function Navbar({ theme = 'dark', onToggleTheme }) {
               <a
                 key={link.label}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => setOpenKey(null)}
                 className="min-h-[44px] px-3.5 rounded-md flex items-center text-sm font-medium border border-transparent transition-colors"
                 style={{
                   color: 'var(--text-primary)',
