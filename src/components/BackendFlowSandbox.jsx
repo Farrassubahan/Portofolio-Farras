@@ -148,7 +148,7 @@ export default function BackendFlowSandbox() {
               tabIndex={isSelected ? 0 : -1}
               onClick={() => selectPipeline(idx)}
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
-              className="min-h-[44px] px-2.5 py-2 rounded-md border text-left transition-colors flex flex-col justify-center"
+              className="min-w-0 min-h-[44px] px-2.5 py-2 rounded-md border text-left transition-colors flex flex-col justify-center"
               style={{
                 backgroundColor: isSelected ? 'var(--bg-surface)' : 'transparent',
                 borderColor: isSelected ? 'var(--border-accent)' : 'transparent',
@@ -350,7 +350,7 @@ export default function BackendFlowSandbox() {
                 Request Sample ({pipeline.method} {pipeline.path})
               </div>
               <pre
-                className="p-3 rounded-md border text-[11px] leading-relaxed whitespace-pre-wrap break-words"
+                className="p-3 rounded-md border text-[11px] leading-relaxed whitespace-pre-wrap break-all sm:break-words overflow-x-auto max-w-full"
                 style={{
                   backgroundColor: 'var(--bg-recessed)',
                   borderColor: 'var(--border-subtle)',
@@ -365,7 +365,7 @@ export default function BackendFlowSandbox() {
                 Response Sample ({activeResponse.statusText})
               </div>
               <pre
-                className="p-3 rounded-md border text-[11px] leading-relaxed whitespace-pre-wrap break-words"
+                className="p-3 rounded-md border text-[11px] leading-relaxed whitespace-pre-wrap break-all sm:break-words overflow-x-auto max-w-full"
                 style={{
                   backgroundColor: 'var(--bg-recessed)',
                   borderColor: 'var(--border-subtle)',

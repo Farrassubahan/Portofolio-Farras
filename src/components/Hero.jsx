@@ -79,7 +79,7 @@ export default function Hero({ onCopyEmail }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Typing Greeting + Backend Identity + CTAs */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 min-w-0 space-y-5">
             {/* Role & Static Status Line (no decorative pill or pulsing dot) */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono">
               <span className="inline-flex items-center gap-2 font-semibold" style={{ color: 'var(--status-ok)' }}>
@@ -103,6 +103,7 @@ export default function Hero({ onCopyEmail }) {
                 <span className="invisible select-none block" aria-hidden="true">
                   {PREFIX_TEXT}
                   <span>Muhammad Farras Subahan.</span>
+                  <span className="typing-caret" />
                 </span>
 
                 {/* Animated left-to-right text layer */}
@@ -243,7 +244,7 @@ export default function Hero({ onCopyEmail }) {
           </div>
 
           {/* Right Column: Interactive Backend Logic Sandbox */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <BackendFlowSandbox />
           </div>
         </div>
