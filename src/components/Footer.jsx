@@ -1,20 +1,29 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { userProfile } from '../data/experienceData';
 
 const CURRENT_YEAR = new Date().getFullYear();
+
+const FOOTER_SECTIONS = [
+  { label: 'Overview', id: 'overview' },
+  { label: 'Project', id: 'projects' },
+  { label: 'Alur Kerja', id: 'workflow' },
+  { label: 'Tech Stack', id: 'skills' },
+  { label: 'Kontak', id: 'contact' }
+];
 
 export default function Footer({ onCopyEmail }) {
   const location = useLocation();
   const isDetailPage = location.pathname.startsWith('/projects/');
 
-  const sectionLinks = [
-    { label: 'Overview', href: isDetailPage ? '/#overview' : '#overview' },
-    { label: 'Project', href: isDetailPage ? '/#projects' : '#projects' },
-    { label: 'Alur Kerja', href: isDetailPage ? '/#workflow' : '#workflow' },
-    { label: 'Tech Stack', href: isDetailPage ? '/#skills' : '#skills' },
-    { label: 'Kontak', href: isDetailPage ? '/#contact' : '#contact' }
-  ];
+  const handleScrollSection = (e, targetId) => {
+    e.preventDefault();
+    if (targetId === 'overview') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <footer
@@ -36,16 +45,28 @@ export default function Footer({ onCopyEmail }) {
         </div>
 
         <nav aria-label="Navigasi footer" className="flex flex-wrap items-center gap-1">
-          {sectionLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="min-h-[44px] px-2.5 inline-flex items-center font-medium hover:underline"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {link.label}
-            </a>
-          ))}
+          {FOOTER_SECTIONS.map((item) =>
+            isDetailPage ? (
+              <Link
+                key={item.id}
+                to={`/#${item.id}`}
+                className="min-h-[44px] px-2.5 inline-flex items-center font-medium hover:underline"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => handleScrollSection(e, item.id)}
+                className="min-h-[44px] px-2.5 inline-flex items-center font-medium hover:underline"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                {item.label}
+              </a>
+            )
+          )}
         </nav>
 
         <div className="flex flex-wrap items-center gap-2">
