@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { userProfile } from '../data/experienceData';
+import { smoothScrollToElement } from '../utils/scroll';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -18,11 +19,7 @@ export default function Footer({ onCopyEmail }) {
 
   const handleScrollSection = (e, targetId) => {
     e.preventDefault();
-    if (targetId === 'overview') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+    smoothScrollToElement(targetId, 850);
   };
 
   return (
